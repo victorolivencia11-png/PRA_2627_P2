@@ -29,8 +29,15 @@ class HashTable: public Dict<V> {
 	}
 
 	V remove(std::string key) override{
-		table->remove(TableEntry<V>(key));
+		int pos=h(key);
+		int pos2=table[pos].search(TableEntry<V>(key));
+		if(pos2==-1){
+			throw std::out_of_range("No se encontro la clave");
+		}
+		V value=table[pos][pos2].value;
+		table[pos].remove(pos2);
 		n--;
+		return value;
 	}
 
 	V search(std::string key) override{
@@ -54,11 +61,13 @@ class HashTable: public Dict<V> {
 
 	
     HashTable(int size){
-			table.n=size;
+			table=new ListLinked<TableEntry<V>>[size];
+			max=size;
+			n=0;
 		}
 
 	~HashTable(){
-		delete table;
+		delete[] table;
 	}
 
 	int capacity(){
@@ -70,8 +79,10 @@ class HashTable: public Dict<V> {
 	}
 
 	friend std::ostream& operator<<(std::ostream &out, const HashTable<V> &th){
-		for(int i=0; i<th.max; i++){
-			out<<"["<<i<<"]"<<th.table[i]<<endl;
+		
+		out<<"HashTable: [entries: "<<th.n<<"], [capacity: "<<th.max<<"]"<<std::endl;
+		for(int i=0;i<th.max;i++){
+			out<<"Cubeta "<<i<<":    "<< std::endl <<"List:    "<<th.table[i]<<std::endl<<std::endl;
 		}
 		return out;
 	}
