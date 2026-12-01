@@ -34,8 +34,24 @@ class BSTree {
 		}
 
 		T operator[](T e) const{
-			
+			return search(e);
 		}
+
+		void insert(T e){
+			if(root==nullptr){
+				root = new BSNode<T>(e);
+			}
+			else if(root->elem==e){
+				return std::runtime_error("El elemento ya existe");
+			}
+			else if(root->elem>e){
+				return insert(root->left,e);
+			}
+			else{
+				return insert(root->right,e);
+			}
+		}
+
 };
 
 #endif
