@@ -16,7 +16,7 @@ class HashTable: public Dict<V> {
 		ListLinked<TableEntry<V>>* table;
 		int h(std::string key){
 			int s=0;
-			for(int i=0; i<key.size()-1;i++){
+			for(int i=0; i<(int)key.size()-1;i++){
 				s+=(int)key[i];
 				s=s%max;
 			}
