@@ -21,12 +21,30 @@ class BSTreeDict: public Dict<V> {
             delete tree;    
         }
 
+        void insert(std::string key, V value) override {
+            tree->insert(TableEntry<V>(key, value));
+        }
+
+        V search(std::string key) override {
+            return tree->search(TableEntry<V>(key)).value;
+        }
+
+        V remove(std::string key) override {
+            V value = tree->search(TableEntry<V>(key)).value;
+            tree->remove(TableEntry<V>(key));
+            return value;
+        }
+
+        int entries() override {
+            return tree->size();
+        }
+
         V operator[](std::string key){
-           return tree.search(key);
+           return tree->search(TableEntry<V>(key)).value;
         }
 
         friend std::ostream& operator<<(std::ostream &out, const BSTreeDict<V> &bs){
-            bs.print_inorder(out,bs.tree);
+            out << *bs.tree;
             return out;
         }
 
